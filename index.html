@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>다낭/호이안 4박5일 여행일정</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --primary: #1a5276;
+  --accent: #2e86c1;
+  --light-blue: #ebf5fb;
+  --green: #1e8449;
+  --orange: #ca6f1e;
+  --red: #cb4335;
+  --border: #d5d8dc;
+  --text: #1c2833;
+  --muted: #717d7e;
+  --bg: #f8f9fa;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── HEADER ── */
+.page-header {
+  background: var(--primary);
+  color: white;
+  padding: 0;
+}
+.header-top {
+  background: #154360;
+  padding: 10px 32px;
+  font-size: 12px;
+  color: #aed6f1;
+  letter-spacing: 0.3px;
+}
+.header-main {
+  padding: 28px 32px 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+.header-main h1 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.header-main .subtitle {
+  font-size: 13px;
+  color: #aed6f1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 6px;
+}
+.header-main .subtitle span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.header-main .subtitle span::before {
+  content: '•';
+  color: #5dade2;
+}
+.header-main .subtitle span:first-child::before { display: none; }
+
+/* ── TAGS ROW ── */
+.tags-row {
+  background: white;
+  border-bottom: 2px solid var(--border);
+  padding: 12px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.tag-blue  { background: #ebf5fb; color: #1a5276; border: 1px solid #aed6f1; }
+.tag-green { background: #eafaf1; color: #1e8449; border: 1px solid #a9dfbf; }
+.tag-org   { background: #fef9e7; color: #9a7d0a; border: 1px solid #f9e79f; }
+.tag-red   { background: #fdedec; color: #922b21; border: 1px solid #f5b7b1; }
+
+/* ── LAYOUT ── */
+.container { max-width: 960px; margin: 0 auto; padding: 24px 20px 60px; }
+
+/* ── DAY BLOCK ── */
+.day-block { background: white; border: 1px solid var(--border); margin-bottom: 20px; border-radius: 2px; }
+.day-header-bar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+.day-num-box {
+  background: var(--primary);
+  color: white;
+  padding: 14px 20px;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  min-width: 100px;
+  text-align: center;
+}
+.day-num-box .day-label { font-size: 11px; font-weight: 400; opacity: 0.8; display: block; margin-bottom: 2px; }
+.day-title-area {
+  padding: 14px 20px;
+  flex: 1;
+}
+.day-title-area .day-route {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.day-title-area .day-date {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.day-hotel-badge {
+  margin-right: 20px;
+  background: #eaf4fb;
+  border: 1px solid #aed6f1;
+  border-radius: 3px;
+  padding: 8px 14px;
+  font-size: 12px;
+  color: #1a5276;
+  text-align: right;
+  white-space: nowrap;
+}
+.day-hotel-badge .hotel-label { color: var(--muted); display: block; margin-bottom: 2px; }
+.day-hotel-badge .hotel-name { font-weight: 700; }
+
+/* ── SCHEDULE ITEMS ── */
+.schedule-body { padding: 0; }
+.sched-item {
+  display: flex;
+  border-bottom: 1px dashed #e8e8e8;
+  padding: 16px 20px;
+  gap: 16px;
+}
+.sched-item:last-child { border-bottom: none; }
+
+.sched-time {
+  min-width: 70px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  padding-top: 1px;
+  white-space: nowrap;
+}
+.sched-dot-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding-top: 4px;
+}
+.sched-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.sched-line {
+  width: 2px;
+  flex: 1;
+  background: #d5d8dc;
+  margin-top: 4px;
+  min-height: 20px;
+}
+.sched-item:last-child .sched-line { display: none; }
+
+.sched-content { flex: 1; }
+.sched-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sched-title .icon { font-size: 16px; }
+.sched-desc {
+  font-size: 13px;
+  color: #4a5568;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+.sched-desc p { margin-bottom: 4px; }
+
+/* HIGHLIGHT BOX */
+.highlight-box {
+  background: #f8f9fa;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+  padding: 10px 14px;
+  margin: 8px 0;
+  font-size: 12.5px;
+  color: #2c3e50;
+  line-height: 1.8;
+}
+.highlight-box strong { color: var(--primary); }
+
+/* NOTICE BOX */
+.notice-box {
+  background: #fffbf0;
+  border: 1px solid #f9e79f;
+  border-radius: 4px;
+  padding: 10px 14px;
+  margin: 8px 0;
+  font-size: 12px;
+  color: #7d6608;
+  line-height: 1.7;
+}
+.notice-box::before { content: '⚠️ '; }
+
+/* CHOICE BOX */
+.choice-wrap { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+.choice-box {
+  flex: 1;
+  min-width: 220px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.choice-box.selected { border-color: var(--accent); }
+.choice-header {
+  background: var(--light-blue);
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 1px solid #aed6f1;
+}
+.choice-body { padding: 10px 14px; font-size: 12.5px; line-height: 1.8; color: #2c3e50; }
+.choice-body .meal-tag { color: var(--green); font-weight: 600; }
+.choice-body .meal-no { color: var(--red); font-weight: 500; }
+
+/* INLINE TAGS */
+.itag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.itag-meal   { background: #eafaf1; color: var(--green); border: 1px solid #a9dfbf; }
+.itag-free   { background: #fef9e7; color: #9a7d0a; border: 1px solid #f9e79f; }
+.itag-shop   { background: #fdf2e9; color: #ca6f1e; border: 1px solid #fad7a0; }
+.itag-spa    { background: #f5eef8; color: #7d3c98; border: 1px solid #d7bde2; }
+.itag-select { background: #fdedec; color: #922b21; border: 1px solid #f5b7b1; }
+
+/* MOVE BADGE - 구간 이동시간 표시 */
+.move-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #5d6d7e;
+  background: #f2f3f4;
+  border: 1px solid #d5d8dc;
+  border-radius: 20px;
+  padding: 2px 9px;
+  margin-top: 5px;
+  font-weight: 500;
+}
+.move-badge.walk { background: #eafaf1; color: #1e8449; border-color: #a9dfbf; }
+.move-badge.car  { background: #eaf4fb; color: #1a5276; border-color: #aed6f1; }
+.move-badge.buggy { background: #fef9e7; color: #9a7d0a; border-color: #f9e79f; }
+
+/* MEAL BAR */
+.meal-bar {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px 0 0;
+  border-top: 1px dashed #e8e8e8;
+}
+.meal-bar .meal-label { font-size: 11px; color: var(--muted); font-weight: 500; margin-right: 2px; }
+.meal-chip {
+  padding: 2px 10px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.meal-chip.inc { background: #eafaf1; color: var(--green); border: 1px solid #a9dfbf; }
+.meal-chip.exc { background: #f2f3f4; color: var(--muted); border: 1px solid var(--border); }
+
+/* MEAL SUMMARY BAR (day-header-bar 바로 아래) */
+.meal-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 9px 20px;
+  background: #eaf4fb;
+  border-bottom: 1px solid #aed6f1;
+}
+.meal-summary .meal-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-right: 4px;
+}
+
+/* COST TABLE */
+.cost-section {
+  background: #f0f3f4;
+  border-top: 2px solid var(--border);
+  padding: 16px 20px;
+}
+.cost-section h4 {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.cost-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.cost-item {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.cost-item .label { color: #4a5568; flex: 1; line-height: 1.4; word-break: keep-all; }
+.cost-item .value { font-weight: 700; color: var(--text); white-space: nowrap; flex-shrink: 0; font-size: 14px; }
+.cost-total-row {
+  background: var(--primary);
+  color: white;
+  border-radius: 3px;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+.cost-total-row .cum { font-size: 11px; opacity: 0.75; }
+
+/* FLIGHT */
+.flight-box {
+  background: #eaf4fb;
+  border: 1px solid #aed6f1;
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin: 8px 0;
+}
+.flight-box .fl-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+.flight-box .fl-airport { font-weight: 700; font-size: 15px; color: var(--primary); }
+.flight-box .fl-time { font-size: 20px; font-weight: 700; color: var(--text); }
+.flight-box .fl-date { font-size: 11px; color: var(--muted); }
+.flight-box .fl-arrow {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.fl-line { height: 2px; width: 100%; background: var(--accent); position: relative; }
+.fl-line::after { content: '▶'; position: absolute; right: -4px; top: -7px; color: var(--accent); font-size: 10px; }
+.fl-duration { font-size: 11px; color: var(--muted); }
+
+/* GRAND TOTAL */
+.grand-total {
+  background: var(--primary);
+  border-radius: 4px;
+  padding: 24px 28px;
+  color: white;
+  margin-top: 8px;
+}
+.grand-total h3 { font-size: 13px; opacity: 0.75; font-weight: 400; margin-bottom: 8px; }
+.grand-total .amount { font-size: 32px; font-weight: 700; color: #ffd32a; }
+.grand-total .note { font-size: 12px; opacity: 0.65; margin-top: 6px; }
+.grand-total .breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+.grand-total .breakdown-item {
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  padding: 6px 14px;
+  font-size: 12px;
+}
+.grand-total .breakdown-item .bi-day { opacity: 0.7; margin-bottom: 2px; }
+.grand-total .breakdown-item .bi-val { font-weight: 700; }
+
+/* MAP LINK */
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #1a73e8;
+  text-decoration: none;
+  background: #e8f0fe;
+  border: 1px solid #aecbfa;
+  padding: 3px 10px;
+  border-radius: 3px;
+  margin-top: 6px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+.map-link:hover { background: #d2e3fc; text-decoration: none; }
+
+/* MAP BTN (spot-name 안에 들어가는 링크) */
+.map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: #1a73e8;
+  text-decoration: none;
+  background: #e8f0fe;
+  border: 1px solid #aecbfa;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-left: 8px;
+  font-weight: 500;
+  vertical-align: middle;
+}
+.map-btn:hover { background: #d2e3fc; }
+
+/* PHOTO GRID placeholder */
+.spot-info {
+  background: #f8f9fa;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px 14px;
+  margin: 8px 0;
+  font-size: 12.5px;
+  color: #2c3e50;
+  line-height: 1.8;
+}
+.spot-info .spot-name {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 13px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.spot-info .spot-name::before { content: '📍'; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+.spot-name-text {
+  flex: 1;
+  min-width: 0;
+  word-break: keep-all;
+  line-height: 1.5;
+}
+.map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: #e8f4fd;
+  border: 1px solid #aed6f1;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #1a5276;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  align-self: flex-start;
+  transition: background 0.15s;
+}
+.map-btn:hover { background: #d0eaf8; }
+
+@media (max-width: 600px) {
+  .header-main { flex-direction: column; }
+  .cost-grid { grid-template-columns: 1fr 1fr; }
+  .day-hotel-badge { display: none; }
+  .tags-row { padding: 10px 16px; }
+  .header-top, .header-main { padding-left: 16px; padding-right: 16px; }
+  .container { padding: 16px 12px 40px; }
+  .sched-item { padding: 14px 14px; gap: 10px; }
+  .sched-time { min-width: 55px; font-size: 12px; }
+  /* 경비 그리드: 모바일에서 1열 */
+  .cost-grid { grid-template-columns: 1fr; }
+  .cost-item { font-size: 14px; padding: 12px 16px; }
+  .cost-item .value { font-size: 15px; }
+}
+.shop-btn {
+  background: #eafaf1 !important;
+  color: #1e8449 !important;
+  border: 1px solid #a9dfbf !important;
+  cursor: pointer;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+.shop-btn:hover { background: #d5f5e3 !important; }
+.todo-btn {
+  background: #fef9e7 !important;
+  color: #9a7d0a !important;
+  border: 1px solid #f9e79f !important;
+  cursor: pointer;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+.todo-btn:hover { background: #fdebd0 !important; }
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-size: 14px;
+  min-height: 52px;
+}
+.todo-item:hover { background: #eaf4fb; }
+.todo-item input[type="checkbox"] { width:20px;height:20px;accent-color:#1a5276;cursor:pointer;flex-shrink:0; }
+.todo-item.checked { background:#eafaf1;opacity:0.7;text-decoration:line-through;color:#888; }
+.todo-emoji { font-size:20px;flex-shrink:0;line-height:1; }
+.todo-name { flex:1;font-weight:500;line-height:1.4;word-break:keep-all; }
+.todo-price { font-size:12px;color:#c0392b;font-weight:700;white-space:nowrap;text-align:right;min-width:56px; }
+.todo-del { background:none;border:none;color:#ccc;font-size:13px;cursor:pointer;padding:0 2px;margin-left:4px;line-height:1;flex-shrink:0; }
+.todo-del:hover { color:#e74c3c; }
+
+</style>
+</head>
+<body>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="header-top">🇻🇳 모두투어 스타일 · 개인 맞춤 여행 일정표</div>
+  <div class="header-main">
+    <div>
+      <h1>다낭 / 호이안<br>가족여행 4박 5일</h1>
+      <div class="subtitle">
+        <span>2025.04.10(목) ~ 04.14(월)</span>
+        <span>성인 2명 + 아이 2명</span>
+        <span>발코나 호텔 → 미카즈키 리조트</span>
+        <span>바나힐 · 빈원더스 · 호이안 포함</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAGS -->
+<div class="tags-row">
+  <span class="tag tag-blue">✈️ 개별 자유여행</span>
+  <span class="tag tag-green">🎡 바나힐 테마파크</span>
+  <span class="tag tag-green">🦁 빈원더스 사파리</span>
+  <span class="tag tag-org">🏮 호이안 야경</span>
+  <span class="tag tag-blue">🌊 미카즈키 워터파크</span>
+  <span class="tag tag-blue">💆 스파 마사지</span>
+  <span class="tag tag-red">🛍️ 롯데마트 쇼핑</span>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <!-- ═══ DAY 1 ═══ -->
+  <div class="day-block" id="day1">
+    <div class="day-header-bar">
+      <div class="day-num-box">
+        <span class="day-label">1일차</span>
+        DAY 1
+      </div>
+      <div class="day-title-area">
+        <div class="day-route">김해 → 다낭</div>
+        <div class="day-date">2025년 4월 10일 (목)</div>
+      </div>
+      <div class="day-hotel-badge">
+        <span class="hotel-label">🏨 숙박</span>
+        <span class="hotel-name">발코나 호텔</span>
+      </div>
+    </div>
+    <div class="meal-summary">
+      <span class="meal-label">🍽️ 식사</span>
+      <span class="meal-chip exc">기내식 없음</span>
+    </div>
+    <div class="schedule-body">
+
+      <div class="sched-item">
+        <div class="sched-time">20:50</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">✈️</span> 김해공항 출발 (BX773)</div>
+          <div class="sched-desc">부산 → 다낭 직항 · 20:50 출발 → 23:50 다낭 도착 (약 3시간)</div>
+          <div class="notice-box">⏰ <strong>탑승 2~3시간 전 공항 도착 권장</strong> → 집에서 <strong>17:50~18:50까지</strong> 김해공항 도착 목표!</div>
+          <div class="flight-box">
+            <div class="fl-row">
+              <div style="text-align:center">
+                <div class="fl-airport">PUS</div>
+                <div class="fl-time">20:50</div>
+                <div class="fl-date">김해국제공항</div>
+              </div>
+              <div class="fl-arrow">
+                <div class="fl-line"></div>
+                <div class="fl-duration">BX773 · 약 4시간 · 직항</div>
+              </div>
+              <div style="text-align:center">
+                <div class="fl-airport">DAD</div>
+                <div class="fl-time">23:50</div>
+                <div class="fl-date">다낭국제공항</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">23:50 도착</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🚖</span> 공항 → 발코나 호텔 이동</div>
+          <div class="sched-desc">그랩 7인승 이용 · 약 25만동 (≈ 15,000원)</div>
+          <span class="move-badge car">🚗 공항 → 호텔 차량 15분</span>
+          <div class="highlight-box">
+            공항 도착 후 그랩 앱으로 7인승 예약 → 발코나 호텔 체크인 후 휴식
+          </div>
+          <div class="meal-bar">
+            <span class="meal-label">식사</span>
+            <span class="meal-chip exc">기내식 없음</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="cost-section">
+      <h4>💰 D1 예상 경비</h4>
+      <div class="cost-grid">
+        <div class="cost-item"><span class="label">공항→호텔 그랩</span><span class="value">15,000원</span></div>
+      </div>
+      <div class="cost-total-row"><span><strong>D1 합계</strong></span><span class="cum">누적 약 1.5만원</span><span><strong>약 15,000원</strong></span></div>
+    </div>
+  </div>
+
+  <!-- ═══ DAY 2 ═══ -->
+  <div class="day-block" id="day2">
+    <div class="day-header-bar">
+      <div class="day-num-box">
+        <span class="day-label">2일차</span>
+        DAY 2
+      </div>
+      <div class="day-title-area">
+        <div class="day-route">다낭 시내 관광</div>
+        <div class="day-date">2025년 4월 11일 (금)</div>
+      </div>
+      <div class="day-hotel-badge">
+        <span class="hotel-label">🏨 숙박</span>
+        <span class="hotel-name">발코나 호텔</span>
+      </div>
+    </div>
+    <div class="meal-summary">
+      <span class="meal-label">🍽️ 식사</span>
+      <span class="meal-chip exc">조식 (호텔)</span>
+      <span class="meal-chip inc">중식 (코바포보)</span>
+      <span class="meal-chip inc">석식 (블랙펄)</span>
+    </div>
+    <div class="schedule-body">
+
+      <div class="sched-item">
+        <div class="sched-time">오전</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🍳</span> 호텔 조식</div>
+          <div class="sched-desc">발코나 호텔 조식 후 시내 관광 출발</div>
+        </div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">오전</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🛒</span> 한시장 쇼핑 <span class="itag itag-shop">쇼핑</span></div>
+          <span class="move-badge car">🚗 호텔 → 한시장 차량 10분 (그랩)</span>
+          <div class="spot-info">
+            <div class="spot-name"><span class="spot-name-text">한시장 (Cho Han)</span><a class="map-btn" href="https://maps.app.goo.gl/BMFzRFVbSBmgsARq8" target="_blank">🗺️ 지도 보기</a></div>
+            다낭 최대의 재래시장. 현지 기념품, 의류, 식재료, 건어물 등 다양한 품목을 저렴하게 구매할 수 있습니다. 흥정 필수! 이른 오전에 방문하면 현지인들의 생동감 있는 시장 분위기를 경험할 수 있습니다.
+          </div>
+        </div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">오전</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">⛪</span> 핑크성당 (다낭 대성당)</div>
+          <span class="move-badge walk">🚶 한시장 → 핑크성당 도보 5분</span>
+          <div class="spot-info">
+            <div class="spot-name"><span class="spot-name-text">다낭 대성당 (냐터 꼰가)</span><a class="map-btn" href="https://maps.app.goo.gl/YNQgXc3TvfL7SaaN6" target="_blank">🗺️ 지도 보기</a></div>
+            1923년 프랑스 식민 통치 시기 건축된 성당으로 분홍색 외벽이 인상적입니다. 지붕에 수탉 모양의 풍향계가 있어 현지에서 '수탉 성당'이라 불립니다. 다낭의 대표 포토스팟 ✨
+          </div>
+</div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">점심</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🍜</span> 코바포보 <span class="itag itag-meal">식사포함</span></div>
+          <span class="move-badge walk">🚶 핑크성당 → 코바포보 도보 6분</span>
+          <div class="spot-info">
+            <div class="spot-name"><span class="spot-name-text">코바포보 (Coba Pho)</span><a class="map-btn" href="https://maps.app.goo.gl/dJAFGwJY2YPNzWjk9" target="_blank">🗺️ 지도 보기</a></div>
+            핑크성당에서 도보 6분 · 베트남 현지식 맛집. 진한 육수의 쌀국수로 현지인과 여행자 모두에게 인기 높은 로컬 식당입니다.
+          </div>
+        </div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">오후</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🏊</span> 호텔 복귀 & 자유 휴식 <span class="itag itag-free">자유시간</span></div>
+          <span class="move-badge car">🚗 코바포보 → 발코나 호텔 차량 10분 (그랩)</span>
+          <div class="sched-desc">무더운 낮 시간, 호텔 수영장에서 여유로운 휴식</div>
+        </div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">저녁</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🍽️</span> 블랙펄 레스토랑</div>
+          <span class="move-badge walk">🚶 발코나 호텔 → 블랙펄 도보 10분</span>
+          <div class="spot-info">
+            <div class="spot-name"><span class="spot-name-text">블랙펄 (Black Pearl)</span><a class="map-btn" href="https://maps.app.goo.gl/4WcSmGw85fUxDpFdA" target="_blank">🗺️ 지도 보기</a></div>
+            호텔에서 도보 10분. 해산물을 비롯한 베트남 요리 전문점. 분위기 좋은 저녁 식사 장소로 인기가 높습니다.
+          </div>
+        </div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">저녁 이후</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">💆</span> 코이스파 전신마사지 60분 <span class="itag itag-spa">스파</span></div>
+          <span class="move-badge walk">🚶 블랙펄 → 코이스파 도보 7분</span>
+          <div class="spot-info">
+            <div class="spot-name"><span class="spot-name-text">코이스파 (Koi Spa)</span><a class="map-btn" href="https://maps.app.goo.gl/RmGpGMuwootzhpN79" target="_blank">🗺️ 지도 보기</a></div>
+            블랙펄에서 도보 7분. 현지에서 인기 있는 마사지 전문점.
+          </div>
+          <div class="highlight-box">
+            <strong>마사지 60분 예상 비용 (4인)</strong><br>
+            성인 2명: 54만동 / 키즈 2명: 46만동 / 팁 (5만동×4): 20만동<br>
+            👉 합계 약 120만동 (≈ <strong>6.6~7만원</strong>)
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="cost-section">
+      <h4>💰 D2 예상 경비</h4>
+      <div class="cost-grid">
+        <div class="cost-item"><span class="label">식비 (점심+저녁)</span><span class="value">10~15만원</span></div>
+        <div class="cost-item"><span class="label">한시장 쇼핑</span><span class="value">약 5만원</span></div>
+        <div class="cost-item"><span class="label">그랩 이동</span><span class="value">1만6천원</span></div>
+        <div class="cost-item"><span class="label">코이스파 마사지</span><span class="value">6.6~7만원</span></div>
+      </div>
+      <div class="cost-total-row"><span><strong>D2 합계</strong></span><span class="cum">누적 약 25~31만원</span><span><strong>23~29만원</strong></span></div>
+    </div>
+  </div>
+
+  <!-- ═══ DAY 3 ═══ -->
+  <div class="day-block" id="day3">
+    <div class="day-header-bar">
+      <div class="day-num-box">
+        <span class="day-label">3일차</span>
+        DAY 3
+      </div>
+      <div class="day-title-area">
+        <div class="day-route">바나힐 → 미카즈키 리조트</div>
+        <div class="day-date">2025년 4월 12일 (토)</div>
+      </div>
+      <div class="day-hotel-badge">
+        <span class="hotel-label">🏨 숙박 (이동)</span>
+        <span class="hotel-name">미카즈키 리조트</span>
+      </div>
+    </div>
+    <div class="meal-summary">
+      <span class="meal-label">🍽️ 식사</span>
+      <span class="meal-chip exc">조식 (호텔)</span>
+      <span class="meal-chip exc">중식 (자유 구매)</span>
+      <span class="meal-chip inc">석식 (리조트)</span>
+    </div>
+    <div class="schedule-body">
+
+      <div class="sched-item">
+        <div class="sched-time">07:00</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🍳</span> 발코나 호텔 조식 & 체크아웃</div>
+          <div class="sched-desc">조식 후 짐 정리 → 체크아웃. 차량에 짐 적재 후 바나힐로 출발</div>
+        </div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">08:00</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🚗</span> 12시간 차량 대절 (7인승)</div>
+          <div class="highlight-box">
+            <strong>예약금</strong> 2만원 + <strong>현장 지불</strong> $32 (약 80만동)<br>
+            👉 총 약 6~6.5만원 · 노팁 · 노톨비 · 친절한 기사분께 팁 주고 싶다면 5만동
+          </div>
+        </div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">오전~오후</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🎡</span> 바나힐 테마파크</div>
+          <span class="move-badge car">🚗 발코나 호텔 → 바나힐 차량 45~55분 (시내 정체·산길 구간)</span>
+          <div class="spot-info">
+            <div class="spot-name"><span class="spot-name-text">바나힐 (Ba Na Hills)</span><a class="map-btn" href="https://maps.app.goo.gl/t8QePK3oqZAZmt1q8" target="_blank">🗺️ 지도 보기</a></div>
+            다낭 시내에서 약 20km, 해발 1,487m에 위치한 테마파크. 기네스북에 등재된 세계 최장 케이블카(5,801m)를 타고 정상에 올라 황금 다리(골든 브릿지), 프랑스풍 건축물, 다양한 놀이시설을 즐길 수 있습니다.
+          </div>
+<div class="highlight-box">
+            <strong>입장권 (4인 기준)</strong><br>
+            성인 1인 약 54,000원 / 아이 1인 약 43,000원 → <strong>4인 합계 약 20만원</strong><br><br>
+            <strong>✅ 110cm 이하 아이 이용 가능</strong><br>
+            실내 놀이존 · 어린이 라이드 · 포토존 (입장권 포함)
+          </div>
+          <div class="notice-box">Alpine Coaster는 120cm 이상만 탑승 가능 / VR·유료 라이드 추가 요금 2~7만동</div>
+        </div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">15:30~</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🏖️</span> 미카즈키 리조트 체크인</div>
+          <span class="move-badge car">🚗 바나힐 → 미카즈키 리조트 차량 45~55분 (시내 관통·퇴근정체 주의)</span>
+          <div class="spot-info">
+            <div class="spot-name"><span class="spot-name-text">미카즈키 리조트 & 스파</span><a class="map-btn" href="https://maps.app.goo.gl/qK6NGUUwRdLoT4xWA" target="_blank">🗺️ 지도 보기</a></div>
+            다낭 인근 해변에 위치한 대형 리조트. 인피니티풀, 워터파크, 온천 시설 완비. 탁 트인 전망에서 아름다운 선셋 감상 가능.
+          </div>
+          <div class="sched-desc">인피니티풀 & 선셋 감상 · 룸서비스 추천: 🍔 햄버거 / 🍝 카르보나라</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="cost-section">
+      <h4>💰 D3 예상 경비</h4>
+      <div class="cost-grid">
+        <div class="cost-item"><span class="label">바나힐 입장권 (4인)</span><span class="value">약 20만원</span></div>
+        <div class="cost-item"><span class="label">놀이·간식 추가</span><span class="value">1~2만원</span></div>
+        <div class="cost-item"><span class="label">차량 대절 (12시간)</span><span class="value">6~6.5만원</span></div>
+        <div class="cost-item"><span class="label">리조트 석식</span><span class="value">약 5만원</span></div>
+      </div>
+      <div class="cost-total-row"><span><strong>D3 합계</strong></span><span class="cum">누적 약 61~67만원</span><span><strong>약 36만원</strong></span></div>
+    </div>
+  </div>
+
+  <!-- ═══ DAY 4 ═══ -->
+  <div class="day-block" id="day4">
+    <div class="day-header-bar">
+      <div class="day-num-box">
+        <span class="day-label">4일차</span>
+        DAY 4
+      </div>
+      <div class="day-title-area">
+        <div class="day-route">미카즈키 호캉스 & 롯데마트</div>
+        <div class="day-date">2025년 4월 13일 (일)</div>
+      </div>
+      <div class="day-hotel-badge">
+        <span class="hotel-label">🏨 숙박</span>
+        <span class="hotel-name">미카즈키 리조트</span>
+      </div>
+    </div>
+    <div class="meal-summary">
+      <span class="meal-label">🍽️ 식사</span>
+      <span class="meal-chip exc">조식 (호텔)</span>
+      <span class="meal-chip inc">중식 (푸드코트)</span>
+      <span class="meal-chip inc">석식 (나미비치)</span>
+    </div>
+    <div class="schedule-body">
+
+      <div class="sched-item">
+        <div class="sched-time">오전</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🍳</span> 리조트 조식</div>
+        </div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">오전~오후</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🌊</span> 워터파크 & 온천 <span class="itag itag-free">자유</span></div>
+          <div class="spot-info">
+            <div class="spot-name">미카즈키 워터파크 & 온천</div>
+            리조트 내 워터파크와 온천 시설을 마음껏 즐기세요. 아이들이 특히 좋아하는 슬라이드와 어린이 풀도 완비되어 있습니다.
+          </div>
+</div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">점심</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🍱</span> 리조트 푸드코트</div>
+          <div class="sched-desc">리조트 내 푸드코트 이용 · 약 2만원</div>
+        </div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">15:00</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span><span class="icon">🛍️</span> 롯데마트 다낭 쇼핑 <span class="itag itag-shop">쇼핑</span></span>
+            <span style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="map-btn shop-btn" onclick="document.getElementById('shopPopup').style.display='flex'">🛒 쇼핑 추천템</button>
+              <button class="map-btn todo-btn" onclick="document.getElementById('todoPopup').style.display='flex'">✅ 쇼핑 체크리스트</button>
+            </span>
+          </div>
+          <span class="move-badge car">🚗 미카즈키 → 롯데마트 차량 25~35분 (그랩)</span>
+          <div class="spot-info">
+            <div class="spot-name" style="display:flex;justify-content:space-between;align-items:center;"><span class="spot-name-text"><span>롯데마트 다낭</span></span><a class="map-btn" href="https://maps.app.goo.gl/486AMbRDkKu9DPJ16" target="_blank">🗺️ 지도 보기</a>
+            </div>
+            그랩 왕복 약 3.6~4.4만원 · 2~4층 식품·기념품 코너 집중 공략
+          </div>
+        </div>
+      </div>
+
+<!-- ══ 쇼핑 추천템 팝업 ══ -->
+<div id="shopPopup" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:9999;align-items:flex-end;justify-content:center;padding:0;">
+  <div style="background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:600px;max-height:92vh;overflow-y:auto;box-shadow:0 -4px 30px rgba(0,0,0,0.2);">
+    <div style="display:flex;justify-content:center;padding:10px 0 0;"><div style="width:40px;height:4px;background:#ddd;border-radius:2px;"></div></div>
+    <div style="background:#1a5276;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:16px;font-weight:700;">🛒 롯데마트 다낭 쇼핑 추천템</div>
+        <div style="font-size:12px;color:#aed6f1;margin-top:3px;">꼭사야할 것 · 매니아 인기템 · 최근 뜨는 템</div><div style="font-size:11px;color:#85c1e9;margin-top:2px;">💱 환율 기준: 1만동 ≈ 550원 (2025년 4월 기준)</div>
+      </div>
+      <button onclick="document.getElementById('shopPopup').style.display='none'" style="background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:18px;cursor:pointer;border-radius:6px;width:32px;height:32px;">✕</button>
+    </div>
+    <div style="padding:20px 22px;">
+      <div style="font-size:13px;font-weight:700;color:#1a5276;border-bottom:2px solid #1a5276;padding-bottom:6px;margin-bottom:12px;">✈️ 베트남 여행 꼭 사오는 것</div>
+      <div style="display:grid;gap:8px;margin-bottom:20px;">
+        <div style="background:#f8f9fa;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:22px;">☕</span><div><div style="font-weight:700;font-size:13px;">G7 / 미스터비엣 커피 믹스</div><div style="font-size:12px;color:#666;margin-top:2px;">베트남 대표 인스턴트 커피. 선물용 1위. 미스터비엣 코코넛 카푸치노 특히 인기 · <strong style="color:#c0392b;">약 3~5만동/박스 <span style="color:#888;font-weight:400;">(약 1,700~2,800원)</span></strong></div></div></div>
+        <div style="background:#f8f9fa;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:22px;">🥭</span><div><div style="font-weight:700;font-size:13px;">건망고 (빈나밋 / 랑팜)</div><div style="font-size:12px;color:#666;margin-top:2px;">새콤달콤 중독성 최강 간식. 생과일은 반입 불가지만 건망고는 OK · <strong style="color:#c0392b;">약 3~6만동 <span style="color:#888;font-weight:400;">(약 1,700~3,300원)</span></strong></div></div></div>
+        <div style="background:#f8f9fa;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:22px;">🦐</span><div><div style="font-weight:700;font-size:13px;">인스턴트 쌀국수 (Pho Bo / Pho Ga)</div><div style="font-size:12px;color:#666;margin-top:2px;">Pho Bo=소고기 / Pho Ga=닭. 뜨거운 물만 부으면 현지 맛 재현 · <strong style="color:#c0392b;">약 1만동/개 <span style="color:#888;font-weight:400;">(약 550원)</span></strong></div></div></div>
+        <div style="background:#f8f9fa;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:22px;">🥜</span><div><div style="font-weight:700;font-size:13px;">캐슈넛 / 마카다미아 (랑팜)</div><div style="font-size:12px;color:#666;margin-top:2px;">베트남 견과류는 품질 최상. 깔끔한 패키지로 선물용도 완벽 · <strong style="color:#c0392b;">약 10~15만동 <span style="color:#888;font-weight:400;">(약 5,500~8,300원)</span></strong></div></div></div>
+        <div style="background:#f8f9fa;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:22px;">🫙</span><div><div style="font-weight:700;font-size:13px;">칠리소스 / 느억맘 (액젓)</div><div style="font-size:12px;color:#666;margin-top:2px;">베트남 요리 만능 소스. 귀국 후 집에서 베트남 요리 재현 가능 · <strong style="color:#c0392b;">약 2~4만동 <span style="color:#888;font-weight:400;">(약 1,100~2,200원)</span></strong></div></div></div>
+      </div>
+      <div style="font-size:13px;font-weight:700;color:#1a5276;border-bottom:2px solid #1a5276;padding-bottom:6px;margin-bottom:12px;">🔥 매니아들이 반드시 챙기는 템</div>
+      <div style="display:grid;gap:8px;margin-bottom:20px;">
+        <div style="background:#fff8f0;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:22px;">🥥</span><div><div style="font-weight:700;font-size:13px;">코코넛 오일 (식용/미용 겸용)</div><div style="font-size:12px;color:#666;margin-top:2px;">피부·다이어트·요리 만능. 현지 특산으로 품질 좋고 저렴 · <strong style="color:#c0392b;">약 8~15만동 <span style="color:#888;font-weight:400;">(약 4,400~8,300원)</span></strong></div></div></div>
+        <div style="background:#fff8f0;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:22px;">🌱</span><div><div style="font-weight:700;font-size:13px;">말린 연꽃씨앗</div><div style="font-size:12px;color:#666;margin-top:2px;">맥주 안주로 고소하고 중독성 강함. 아는 사람만 아는 현지 간식 · <strong style="color:#c0392b;">약 5~8만동 <span style="color:#888;font-weight:400;">(약 2,800~4,400원)</span></strong></div></div></div>
+        <div style="background:#fff8f0;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:22px;">🍮</span><div><div style="font-weight:700;font-size:13px;">망고젤리 (다이롱 / 랑팜)</div><div style="font-size:12px;color:#666;margin-top:2px;">쫀득한 식감. 냉동하면 샤베트로도 즐길 수 있음 · <strong style="color:#c0392b;">약 3~5만동 <span style="color:#888;font-weight:400;">(약 1,700~2,800원)</span></strong></div></div></div>
+        <div style="background:#fff8f0;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:22px;">🧴</span><div><div style="font-weight:700;font-size:13px;">달리 치약</div><div style="font-size:12px;color:#666;margin-top:2px;">베트남 현지 브랜드. 한국에서 구하기 어렵고 가성비 최고 · <strong style="color:#c0392b;">약 2~3만동 <span style="color:#888;font-weight:400;">(약 1,100~1,700원)</span></strong></div></div></div>
+        <div style="background:#fff8f0;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:22px;">🍺</span><div><div style="font-weight:700;font-size:13px;">후다 맥주 / 사이공 비어</div><div style="font-size:12px;color:#666;margin-top:2px;">현지 국민맥주. 숙소에서 한 캔 치맥 강추 · <strong style="color:#c0392b;">약 1~2만동/캔 <span style="color:#888;font-weight:400;">(약 550~1,100원)</span></strong></div></div></div>
+      </div>
+      <div style="font-size:13px;font-weight:700;color:#1a5276;border-bottom:2px solid #1a5276;padding-bottom:6px;margin-bottom:12px;">✨ 최근 뜨고 있는 템 (2024~2025)</div>
+      <div style="display:grid;gap:8px;margin-bottom:8px;">
+        <div style="background:#f0f7ff;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:22px;">☕</span><div><div style="font-weight:700;font-size:13px;">아치카페 코코넛 카푸치노 (Arch Cafe)</div><div style="font-size:12px;color:#666;margin-top:2px;">달콤하고 크리미한 맛. SNS 급부상 믹스커피 신흥강자 · <strong style="color:#c0392b;">약 8~12만동/박스 <span style="color:#888;font-weight:400;">(약 4,400~6,600원)</span></strong></div></div></div>
+        <div style="background:#f0f7ff;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:22px;">🍊</span><div><div style="font-weight:700;font-size:13px;">패션후르츠청 / 망고청</div><div style="font-size:12px;color:#666;margin-top:2px;">탄산수에 타마시면 현지 음료 재현. 한국 여행자 픽 급증 · <strong style="color:#c0392b;">약 5~8만동</strong></div></div></div>
+        <div style="background:#f0f7ff;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:22px;">🧀</span><div><div style="font-weight:700;font-size:13px;">래핑카우 치즈 + AFC 크래커 세트</div><div style="font-size:12px;color:#666;margin-top:2px;">베트남 국민 조합. 아이 간식으로도 완벽. 세트 구매 추천 · <strong style="color:#c0392b;">약 4~6만동 <span style="color:#888;font-weight:400;">(약 2,200~3,300원)</span></strong></div></div></div>
+        <div style="background:#f0f7ff;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:22px;">🍪</span><div><div style="font-weight:700;font-size:13px;">게리 치즈크래커 (Gery) / AHA 소금커피 과자</div><div style="font-size:12px;color:#666;margin-top:2px;">최근 선물용 과자 1위 등극. 한 박스씩 대량 구매 추천 · <strong style="color:#c0392b;">약 3~5만동</strong></div></div></div>
+        <div style="background:#f0f7ff;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;"><span style="font-size:22px;">🛁</span><div><div style="font-weight:700;font-size:13px;">베트남 천연 비누 (망고·코코넛향)</div><div style="font-size:12px;color:#666;margin-top:2px;">예쁜 포장으로 지인 선물 대량 구매 가능. 개당 1,500~2,800원 수준 · <strong style="color:#c0392b;">약 3~5만동/개 <span style="color:#888;font-weight:400;">(약 1,700~2,800원)</span></strong></div></div></div>
+      </div>
+      <div style="background:#fffbf0;border:1px solid #f9e79f;border-radius:6px;padding:10px 14px;font-size:12px;color:#7d6608;margin-top:12px;">💡 <strong>꿀팁</strong> · 식품·기념품은 4층 집중 · 시식 코너 적극 활용 · 코코넛 과자는 부피 큼 → 캐리어 공간 미리 확보 · 소스·오일 등 액체류는 위탁 수하물로</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 쇼핑 체크리스트 팝업 ══ -->
+<div id="todoPopup" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:9999;align-items:flex-end;justify-content:center;padding:0;">
+  <div style="background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:600px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 -4px 30px rgba(0,0,0,0.2);">
+    <!-- 핸들바 -->
+    <div style="display:flex;justify-content:center;padding:10px 0 4px;">
+      <div style="width:40px;height:4px;background:#ddd;border-radius:2px;"></div>
+    </div>
+    <!-- 헤더 -->
+    <div style="background:#1a5276;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
+      <div>
+        <div style="font-size:15px;font-weight:700;">✅ 롯데마트 쇼핑 체크리스트</div>
+        <div style="font-size:11px;color:#85c1e9;margin-top:3px;">💱 1만동 ≈ 550원 (2025년 4월 기준)</div>
+      </div>
+      <button onclick="document.getElementById('todoPopup').style.display='none'" style="background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:18px;cursor:pointer;border-radius:6px;width:34px;height:34px;line-height:1;">✕</button>
+    </div>
+    <!-- 진행률 바 -->
+    <div style="padding:12px 18px 0;flex-shrink:0;">
+      <div id="todoProgress" style="background:#eaf4fb;border-radius:10px;padding:10px 16px;font-size:13px;color:#1a5276;font-weight:700;text-align:center;letter-spacing:0.3px;">0 / 14 구매 완료</div>
+    </div>
+    <!-- 스크롤 리스트 -->
+    <div style="overflow-y:auto;padding:12px 18px 4px;flex:1;-webkit-overflow-scrolling:touch;">
+      <div style="font-size:11px;font-weight:700;color:#999;margin-bottom:8px;letter-spacing:0.8px;text-transform:uppercase;">✈️ 필수템</div>
+      <div id="todoList" style="display:grid;gap:7px;">
+        <label class="todo-item"><input type="checkbox" onchange="updateProgress()"><span class="todo-emoji">☕</span><span class="todo-name">G7 / 미스터비엣 커피 믹스</span><span class="todo-price">~5만동<br><span style="font-size:11px;color:#aaa;">~2,800원</span></span><button class="todo-del" onclick="delTodo(this)" title="삭제">✕</button></label>
+        <label class="todo-item"><input type="checkbox" onchange="updateProgress()"><span class="todo-emoji">🥭</span><span class="todo-name">건망고 (빈나밋/랑팜)</span><span class="todo-price">~6만동<br><span style="font-size:11px;color:#aaa;">~3,300원</span></span><button class="todo-del" onclick="delTodo(this)" title="삭제">✕</button></label>
+        <label class="todo-item"><input type="checkbox" onchange="updateProgress()"><span class="todo-emoji">🦐</span><span class="todo-name">인스턴트 쌀국수 (Pho Bo/Ga)</span><span class="todo-price">~1만동/개<br><span style="font-size:11px;color:#aaa;">~550원</span></span><button class="todo-del" onclick="delTodo(this)" title="삭제">✕</button></label>
+        <label class="todo-item"><input type="checkbox" onchange="updateProgress()"><span class="todo-emoji">🥜</span><span class="todo-name">캐슈넛 / 마카다미아 (랑팜)</span><span class="todo-price">~15만동<br><span style="font-size:11px;color:#aaa;">~8,300원</span></span><button class="todo-del" onclick="delTodo(this)" title="삭제">✕</button></label>
+        <label class="todo-item"><input type="checkbox" onchange="updateProgress()"><span class="todo-emoji">🫙</span><span class="todo-name">칠리소스 / 느억맘</span><span class="todo-price">~4만동<br><span style="font-size:11px;color:#aaa;">~2,200원</span></span><button class="todo-del" onclick="delTodo(this)" title="삭제">✕</button></label>
+        <div style="font-size:11px;font-weight:700;color:#999;margin:10px 0 4px;letter-spacing:0.8px;">🔥 매니아 인기템</div>
+        <label class="todo-item"><input type="checkbox" onchange="updateProgress()"><span class="todo-emoji">🥥</span><span class="todo-name">코코넛 오일</span><span class="todo-price">~15만동<br><span style="font-size:11px;color:#aaa;">~8,300원</span></span><button class="todo-del" onclick="delTodo(this)" title="삭제">✕</button></label>
+        <label class="todo-item"><input type="checkbox" onchange="updateProgress()"><span class="todo-emoji">🌱</span><span class="todo-name">말린 연꽃씨앗</span><span class="todo-price">~8만동<br><span style="font-size:11px;color:#aaa;">~4,400원</span></span><button class="todo-del" onclick="delTodo(this)" title="삭제">✕</button></label>
+        <label class="todo-item"><input type="checkbox" onchange="updateProgress()"><span class="todo-emoji">🍮</span><span class="todo-name">망고젤리 (다이롱/랑팜)</span><span class="todo-price">~5만동<br><span style="font-size:11px;color:#aaa;">~2,800원</span></span><button class="todo-del" onclick="delTodo(this)" title="삭제">✕</button></label>
+        <label class="todo-item"><input type="checkbox" onchange="updateProgress()"><span class="todo-emoji">🧴</span><span class="todo-name">달리 치약</span><span class="todo-price">~3만동<br><span style="font-size:11px;color:#aaa;">~1,700원</span></span><button class="todo-del" onclick="delTodo(this)" title="삭제">✕</button></label>
+        <label class="todo-item"><input type="checkbox" onchange="updateProgress()"><span class="todo-emoji">🍺</span><span class="todo-name">후다 맥주 / 사이공 비어</span><span class="todo-price">~2만동/캔<br><span style="font-size:11px;color:#aaa;">~1,100원</span></span><button class="todo-del" onclick="delTodo(this)" title="삭제">✕</button></label>
+        <div style="font-size:11px;font-weight:700;color:#999;margin:10px 0 4px;letter-spacing:0.8px;">✨ 최근 인기템</div>
+        <label class="todo-item"><input type="checkbox" onchange="updateProgress()"><span class="todo-emoji">☕</span><span class="todo-name">아치카페 코코넛 카푸치노</span><span class="todo-price">~12만동<br><span style="font-size:11px;color:#aaa;">~6,600원</span></span><button class="todo-del" onclick="delTodo(this)" title="삭제">✕</button></label>
+        <label class="todo-item"><input type="checkbox" onchange="updateProgress()"><span class="todo-emoji">🍊</span><span class="todo-name">패션후르츠청 / 망고청</span><span class="todo-price">~8만동<br><span style="font-size:11px;color:#aaa;">~4,400원</span></span><button class="todo-del" onclick="delTodo(this)" title="삭제">✕</button></label>
+        <label class="todo-item"><input type="checkbox" onchange="updateProgress()"><span class="todo-emoji">🧀</span><span class="todo-name">래핑카우 치즈 + AFC 크래커</span><span class="todo-price">~6만동<br><span style="font-size:11px;color:#aaa;">~3,300원</span></span><button class="todo-del" onclick="delTodo(this)" title="삭제">✕</button></label>
+        <label class="todo-item"><input type="checkbox" onchange="updateProgress()"><span class="todo-emoji">🛁</span><span class="todo-name">베트남 천연 비누</span><span class="todo-price">~5만동/개<br><span style="font-size:11px;color:#aaa;">~2,800원</span></span><button class="todo-del" onclick="delTodo(this)" title="삭제">✕</button></label>
+        <div id="customSection" style="display:none;font-size:11px;font-weight:700;color:#999;margin:10px 0 4px;letter-spacing:0.8px;">➕ 추가 항목</div>
+      </div>
+    </div>
+    <!-- 직접 추가 + 초기화 -->
+    <div style="padding:12px 18px 20px;flex-shrink:0;border-top:1px solid #eee;background:#fafafa;border-radius:0 0 0 0;">
+      <div style="font-size:12px;font-weight:700;color:#1a5276;margin-bottom:8px;">➕ 직접 추가</div>
+      <!-- 1행: 이모지 + 상품명 -->
+      <div style="display:flex;gap:8px;margin-bottom:8px;">
+        <input id="addEmoji" type="text" placeholder="🛍️" maxlength="2" style="width:48px;border:1.5px solid #d5d8dc;border-radius:8px;padding:10px 6px;font-size:18px;text-align:center;outline:none;flex-shrink:0;" />
+        <input id="addName" type="text" placeholder="상품명을 입력하세요" style="flex:1;border:1.5px solid #d5d8dc;border-radius:8px;padding:10px 12px;font-size:14px;font-family:'Noto Sans KR',sans-serif;outline:none;" onkeydown="if(event.key==='Enter')addTodo()" />
+      </div>
+      <!-- 2행: 가격 + 추가 버튼 -->
+      <div style="display:flex;gap:8px;">
+        <input id="addPrice" type="text" placeholder="가격 (예: ~5만동)" style="flex:1;border:1.5px solid #d5d8dc;border-radius:8px;padding:10px 12px;font-size:13px;font-family:'Noto Sans KR',sans-serif;outline:none;" onkeydown="if(event.key==='Enter')addTodo()" />
+        <button onclick="addTodo()" style="background:#1a5276;color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif;white-space:nowrap;">추가</button>
+      </div>
+      <button onclick="resetTodo()" style="margin-top:10px;width:100%;padding:11px;background:#f0f0f0;border:none;border-radius:8px;font-size:13px;color:#888;cursor:pointer;font-family:'Noto Sans KR',sans-serif;">🔄 전체 초기화</button>
+    </div>
+  </div>
+</div>
+
+      <div class="sched-item">
+        <div class="sched-time">18:00</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🏨</span> 숙소 복귀 & 짐 정리</div>
+          <span class="move-badge car">🚗 롯데마트 → 미카즈키 차량 25~35분 (그랩)</span>
+          <div class="sched-desc">구매한 짐 정리 후 저녁 외출 준비</div>
+        </div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">18:50</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🌅</span> 나미비치 클럽 석식</div>
+          <span class="move-badge buggy">🛺 미카즈키 → 나미비치 리조트 내 버기카 5~10분</span>
+          <div class="spot-info">
+            <div class="spot-name"><span class="spot-name-text">나미비치 클럽 (Nami Beach Club)</span><a class="map-btn" href="https://maps.app.goo.gl/8rFD2cJVeevsoiD18" target="_blank">🗺️ 지도 보기</a></div>
+            선셋 타임에 딱 맞는 해변 레스토랑. 분위기 있는 저녁 식사 장소. 식사 후 버기카로 숙소 복귀.
+          </div>
+          <div class="notice-box">
+            🛺 <strong>버기카 이용 방법</strong> · 미카즈키 숙박객 <strong>무료 이용</strong> 혜택 포함 · 호텔 로비(1층 프론트) 또는 리조트 입구 버기카 정류장에서 직원에게 목적지 요청 · 운행 범위는 리조트 단지 내(호텔동 ↔ 빌라동 ↔ 나미비치 ↔ 워터파크 입구 등) · 야간에도 운행하나 막차 시간이 있을 수 있으니 <strong>식사 종료 시간을 미리 프론트에 문의</strong> 권장
+          </div>
+          <div class="highlight-box">
+            <strong>추천 메뉴</strong> · 🥩 와규 스테이크 · 🍗 닭강정
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="cost-section">
+      <h4>💰 D4 예상 경비</h4>
+      <div class="cost-grid">
+        <div class="cost-item"><span class="label">점심 (푸드코트)</span><span class="value">약 2만원</span></div>
+        <div class="cost-item"><span class="label">저녁 (나미비치)</span><span class="value">약 8만원</span></div>
+        <div class="cost-item"><span class="label">이동 (그랩 왕복)</span><span class="value">4만원 내외</span></div>
+        <div class="cost-item"><span class="label">롯데마트 쇼핑</span><span class="value">10~20만원</span></div>
+      </div>
+      <div class="cost-total-row"><span><strong>D4 합계</strong></span><span class="cum">누적 약 75~91만원</span><span><strong>14~24만원</strong></span></div>
+    </div>
+  </div>
+
+  <!-- ═══ DAY 5 ═══ -->
+  <div class="day-block" id="day5">
+    <div class="day-header-bar">
+      <div class="day-num-box">
+        <span class="day-label">5일차</span>
+        DAY 5
+      </div>
+      <div class="day-title-area">
+        <div class="day-route">빈원더스 사파리 → 호이안 → 귀국</div>
+        <div class="day-date">2025년 4월 14일 (월)</div>
+      </div>
+      <div class="day-hotel-badge">
+        <span class="hotel-label">✈️</span>
+        <span class="hotel-name">귀국</span>
+      </div>
+    </div>
+    <div class="meal-summary">
+      <span class="meal-label">🍽️ 식사</span>
+      <span class="meal-chip exc">조식 (호텔)</span>
+      <span class="meal-chip exc">중식 (자유)</span>
+      <span class="meal-chip inc">석식 (호이안 현지식)</span>
+    </div>
+    <div class="schedule-body">
+
+      <div class="sched-item">
+        <div class="sched-time">07:00</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🍳</span> 미카즈키 조식 & 체크아웃</div>
+        </div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">08:00</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🚗</span> 시간제 차량 대절 → 남호이안 이동</div>
+          <div class="sched-desc">약 6~6.5만원 · 빈원더스 남호이안으로 이동</div>
+        </div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">오전~오후</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🦁</span> 남호이안 빈원더스 사파리</div>
+          <span class="move-badge car">🚗 미카즈키 → 빈원더스 남호이안 차량 1시간 10~20분</span>
+          <div class="spot-info">
+            <div class="spot-name"><span class="spot-name-text">빈원더스 남호이안 (VinWonders Nam Hoi An)</span><a class="map-btn" href="https://maps.app.goo.gl/VoqaxidSEc2wLte78" target="_blank">🗺️ 지도 보기</a></div>
+            동남아시아 최대 규모의 복합 테마파크 중 하나. 사파리, 워터파크, 어트랙션 등 다양한 즐길 거리 완비. 아이들과 함께하기 최적의 장소!
+          </div>
+<div class="highlight-box">
+            <strong>입장권 4인 합계 약 12만원</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">14:00</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🧖</span> 논스파 마사지 90분 (짐 보관 & 샤워)</div>
+          <span class="move-badge car">🚗 빈원더스 → 논스파 차량 30~40분</span>
+          <div class="spot-info">
+            <div class="spot-name"><span class="spot-name-text">논스파 (Non Spa)</span><a class="map-btn" href="https://maps.app.goo.gl/tynTv5ucNjMum9XK7" target="_blank">🗺️ 지도 보기</a></div>
+            귀국 전 샤워 및 짐 보관. 호이안 관광 준비
+          </div>
+        </div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">17:00~</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">🏮</span> 호이안 구시가지 야경 & 저녁</div>
+          <span class="move-badge walk">🚶 논스파 → 호이안 올드타운 도보 5분</span>
+          <div class="spot-info">
+            <div class="spot-name"><span class="spot-name-text">호이안 올드타운 (유네스코 세계문화유산)</span><a class="map-btn" href="https://maps.app.goo.gl/k88FtE5tBxvx1W5s6" target="_blank">🗺️ 지도 보기</a></div>
+            15세기부터 국제 무역항으로 번성했던 호이안의 구시가지 전체가 유네스코 세계문화유산으로 등재되어 있습니다. 화려한 등불이 켜지는 밤이 더 아름답습니다.
+          </div>
+<div class="highlight-box">
+            🛶 소원배 체험 <a class="map-btn" href="https://maps.app.goo.gl/jJUHk4mYQ3iMSitG9" target="_blank">🗺️ 지도 보기</a> · 야시장 구경 · 현지 저녁 식사
+          </div>
+        </div>
+      </div>
+
+      <div class="sched-item">
+        <div class="sched-time">20:00</div>
+        <div class="sched-dot-line"><div class="sched-dot"></div><div class="sched-line"></div></div>
+        <div class="sched-content">
+          <div class="sched-title"><span class="icon">✈️</span> 다낭 국제공항 이동 → 귀국 (BX774)</div>
+          <div class="notice-box" style="background:#fff3cd;border-left:4px solid #f39c12;color:#7d4e00;">🚨 <strong>늦어도 20:00에는 호이안 출발!</strong><br>BX774 00:45 출발 · 공항까지 45~60분 소요 · 탑승수속 마감 약 22:45<br>→ <strong>늦은 저녁 정체 구간 감안, 20:00 이전 출발 강력 권장</strong></div>
+          <span class="move-badge car">🚗 호이안 → 다낭공항 차량 45~60분 (저녁 정체·공항 접근로 혼잡 주의)</span>
+          <div class="spot-info">
+            <div class="spot-name"><span class="spot-name-text">다낭 국제공항 (Da Nang International Airport)</span><a class="map-btn" href="https://maps.app.goo.gl/fGg71k4KCKURQKrFA" target="_blank">🗺️ 지도 보기</a></div>
+          </div>
+
+          <div class="flight-box">
+            <div class="fl-row">
+              <div style="text-align:center">
+                <div class="fl-airport">DAD</div>
+                <div class="fl-time">00:45</div>
+                <div class="fl-date">다낭국제공항</div>
+              </div>
+              <div class="fl-arrow">
+                <div class="fl-line"></div>
+                <div class="fl-duration">BX774 · 약 6시간 35분 · 직항</div>
+              </div>
+              <div style="text-align:center">
+                <div class="fl-airport">PUS</div>
+                <div class="fl-time">07:20</div>
+                <div class="fl-date">김해국제공항</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="cost-section">
+      <h4>💰 D5 예상 경비</h4>
+      <div class="cost-grid">
+        <div class="cost-item"><span class="label">빈원더스 입장권 (4인)</span><span class="value">약 12만원</span></div>
+        <div class="cost-item"><span class="label">차량 대절</span><span class="value">6~6.5만원</span></div>
+        <div class="cost-item"><span class="label">식비</span><span class="value">약 10만원</span></div>
+        <div class="cost-item"><span class="label">소원배 등 체험</span><span class="value">2~3만원</span></div>
+      </div>
+      <div class="cost-total-row"><span><strong>D5 합계</strong></span><span class="cum">누적 약 105~123만원</span><span><strong>약 30~32만원</strong></span></div>
+    </div>
+  </div>
+
+  <!-- GRAND TOTAL -->
+  <div class="grand-total">
+    <h3>📊 4박 5일 전체 예상 총경비</h3>
+    <div class="amount">105만원 ~ 123만원</div>
+    <div class="note">※ 항공권 · 숙박비 별도 / 쇼핑 최소값(10만원) 기준 하한, 최대값(20만원) 기준 상한</div>
+    <div class="breakdown">
+      <div class="breakdown-item"><div class="bi-day">D1</div><div class="bi-val">1.5만원</div></div>
+      <div class="breakdown-item"><div class="bi-day">D2</div><div class="bi-val">23~29만원</div></div>
+      <div class="breakdown-item"><div class="bi-day">D3</div><div class="bi-val">약 36만원</div></div>
+      <div class="breakdown-item"><div class="bi-day">D4</div><div class="bi-val">14~24만원</div></div>
+      <div class="breakdown-item"><div class="bi-day">D5</div><div class="bi-val">30~32만원</div></div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+function updateProgress() {
+  const checkboxes = document.querySelectorAll('#todoPopup input[type="checkbox"]');
+  let checked = 0;
+  checkboxes.forEach(cb => {
+    const item = cb.closest('label');
+    if (cb.checked) { checked++; item.classList.add('checked'); }
+    else { item.classList.remove('checked'); }
+  });
+  const prog = document.getElementById('todoProgress');
+  const total = checkboxes.length;
+  prog.textContent = checked + ' / ' + total + ' 구매 완료';
+  prog.style.background = (total > 0 && checked === total) ? '#eafaf1' : '#eaf4fb';
+  prog.style.color = (total > 0 && checked === total) ? '#1e8449' : '#1a5276';
+}
+function delTodo(btn) {
+  btn.closest('label').remove();
+  updateProgress();
+}
+function addTodo() {
+  const emoji = document.getElementById('addEmoji').value.trim() || '🛍️';
+  const name = document.getElementById('addName').value.trim();
+  const price = document.getElementById('addPrice').value.trim();
+  if (!name) { document.getElementById('addName').focus(); return; }
+  // 추가 항목 섹션 헤더 표시
+  const section = document.getElementById('customSection');
+  section.style.display = 'block';
+  // 헤더 바로 뒤에 삽입
+  const label = document.createElement('label');
+  label.className = 'todo-item';
+  label.innerHTML = '<input type="checkbox" onchange="updateProgress()"><span class="todo-emoji">' + emoji + '</span><span class="todo-name">' + name + '</span><span class="todo-price">' + (price || '') + '</span><button class="todo-del" onclick="delTodoCustom(this)" title="삭제">✕</button>';
+  section.insertAdjacentElement('afterend', label);
+  document.getElementById('addEmoji').value = '';
+  document.getElementById('addName').value = '';
+  document.getElementById('addPrice').value = '';
+  document.getElementById('addName').focus();
+  updateProgress();
+}
+function delTodoCustom(btn) {
+  btn.closest('label').remove();
+  // 추가항목이 하나도 없으면 섹션 헤더 숨기기
+  const section = document.getElementById('customSection');
+  const next = section.nextElementSibling;
+  if (!next || !next.classList.contains('todo-item')) {
+    section.style.display = 'none';
+  }
+  updateProgress();
+}
+function resetTodo() {
+  if (!confirm('전체 초기화하면 직접 추가한 항목도 모두 삭제됩니다. 계속할까요?')) return;
+  document.querySelectorAll('#todoPopup input[type="checkbox"]').forEach(cb => {
+    cb.checked = false;
+    cb.closest('label').classList.remove('checked');
+  });
+  updateProgress();
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.getElementById('shopPopup').style.display = 'none';
+    document.getElementById('todoPopup').style.display = 'none';
+  }
+});
+window.addEventListener('load', () => {
+  ['shopPopup','todoPopup'].forEach(id => {
+    document.getElementById(id).addEventListener('click', function(e) {
+      if (e.target === this) this.style.display = 'none';
+    });
+  });
+});
+</script>
+<!-- ═══ FLOATING MENU ═══ -->
+<style>
+  /* FAB 버튼 */
+  #fabBtn {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 99999;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #1a5276;
+    color: white;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #fabBtn.open {
+    background: #154360;
+    transform: rotate(90deg);
+  }
+  /* 메뉴 패널 */
+  #fabMenu {
+    position: fixed;
+    top: 65px;
+    right: 14px;
+    z-index: 99998;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+    padding: 8px 0;
+    min-width: 190px;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+  }
+  #fabMenu.open {
+    display: flex;
+    animation: fabFadeIn 0.15s ease;
+  }
+  @keyframes fabFadeIn {
+    from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .fab-section-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #999;
+    letter-spacing: 0.8px;
+    padding: 8px 16px 4px;
+  }
+  .fab-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-family: 'Noto Sans KR', sans-serif;
+    color: #1c2833;
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    text-decoration: none;
+    transition: background 0.12s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .fab-item:hover, .fab-item:active {
+    background: #ebf5fb;
+  }
+  .fab-item .fab-icon {
+    font-size: 16px;
+    width: 22px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .fab-item .fab-sub {
+    font-size: 11px;
+    color: #999;
+    display: block;
+    margin-top: 1px;
+  }
+  .fab-divider {
+    border: none;
+    border-top: 1px solid #f0f0f0;
+    margin: 4px 0;
+  }
+  /* 오버레이 (메뉴 닫기용) */
+  #fabOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+  }
+  #fabOverlay.open { display: block; }
+</style>
+
+<!-- 오버레이 -->
+<div id="fabOverlay" onclick="closeFab()"></div>
+
+<!-- FAB 버튼 -->
+<button id="fabBtn" onclick="toggleFab()" aria-label="메뉴 열기">☰</button>
+
+<!-- 메뉴 패널 -->
+<div id="fabMenu">
+  <div class="fab-section-label">📅 날짜별 이동</div>
+  <button class="fab-item" onclick="goDay(1)">
+    <span class="fab-icon">1️⃣</span>
+    <span>DAY 1 <span class="fab-sub">4/10 · 김해 → 다낭</span></span>
+  </button>
+  <button class="fab-item" onclick="goDay(2)">
+    <span class="fab-icon">2️⃣</span>
+    <span>DAY 2 <span class="fab-sub">4/11 · 다낭 시내 관광</span></span>
+  </button>
+  <button class="fab-item" onclick="goDay(3)">
+    <span class="fab-icon">3️⃣</span>
+    <span>DAY 3 <span class="fab-sub">4/12 · 바나힐</span></span>
+  </button>
+  <button class="fab-item" onclick="goDay(4)">
+    <span class="fab-icon">4️⃣</span>
+    <span>DAY 4 <span class="fab-sub">4/13 · 호캉스 & 롯데마트</span></span>
+  </button>
+  <button class="fab-item" onclick="goDay(5)">
+    <span class="fab-icon">5️⃣</span>
+    <span>DAY 5 <span class="fab-sub">4/14 · 빈원더스 → 귀국</span></span>
+  </button>
+  <hr class="fab-divider">
+  <div class="fab-section-label">💱 환율</div>
+  <a class="fab-item" href="https://search.naver.com/search.naver?query=베트남+동+환율" target="_blank" rel="noopener" onclick="closeFab()">
+    <span class="fab-icon">🇻🇳</span>
+    <span>베트남 동(VND) 환율 <span class="fab-sub">네이버에서 실시간 확인</span></span>
+  </a>
+</div>
+
+<script>
+  function toggleFab() {
+    const btn = document.getElementById('fabBtn');
+    const menu = document.getElementById('fabMenu');
+    const overlay = document.getElementById('fabOverlay');
+    const isOpen = menu.classList.contains('open');
+    if (isOpen) {
+      closeFab();
+    } else {
+      btn.classList.add('open');
+      menu.classList.add('open');
+      overlay.classList.add('open');
+    }
+  }
+  function closeFab() {
+    document.getElementById('fabBtn').classList.remove('open');
+    document.getElementById('fabMenu').classList.remove('open');
+    document.getElementById('fabOverlay').classList.remove('open');
+  }
+  function goDay(n) {
+    closeFab();
+    const el = document.getElementById('day' + n);
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 12;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }
+  }
+</script>
+
+</body>
+</html>
